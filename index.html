@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alkemisten · Something is brewing here</title>
+<meta name="description" content="Something is brewing at alkemisten.dk. A new practice is taking shape.">
+<meta property="og:title" content="Alkemisten · Something is brewing here">
+<meta property="og:description" content="A new practice is taking shape.">
+<meta property="og:url" content="https://alkemisten.dk/">
+<meta name="theme-color" content="#17131a">
+<link rel="canonical" href="https://alkemisten.dk/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#17131a; --bg-glow:#241c26; --ink:#efe6d6; --mute:#a99f95; --agar:#e0b86a; --line:rgba(239,230,214,.28);
+  --f-display:"Instrument Serif",Georgia,serif;
+  --f-body:"EB Garamond",Garamond,Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(90% 70% at 50% 35%,var(--bg-glow),var(--bg) 70%) var(--bg);color:var(--ink);font-family:var(--f-body);
+  min-height:100%;display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--agar)}
+a:focus-visible{outline:2px solid var(--agar);outline-offset:3px}
+main{flex:1;display:grid;place-items:center;text-align:center}
+.wrap{display:grid;justify-items:center;gap:28px}
+svg{width:min(78vw,380px);height:auto}
+.ring1{animation:spin 160s linear infinite;transform-origin:200px 200px}
+.ring2{animation:spin 90s linear infinite reverse;transform-origin:200px 200px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stroke{fill:none;stroke:var(--line);stroke-width:1}
+.strong{fill:none;stroke:var(--ink);stroke-opacity:.7;stroke-width:1}
+.glyph{fill:var(--ink);font-family:var(--f-body);font-size:20px;text-anchor:middle;dominant-baseline:central}
+.ringtext{fill:var(--agar);font:500 10.5px var(--f-mono);letter-spacing:4px}
+.domain{font:500 12px/1 var(--f-mono);letter-spacing:.28em;text-transform:uppercase;color:var(--agar)}
+h1{margin:0;font:400 clamp(44px,7.5vw,84px)/.98 var(--f-display);text-wrap:balance}
+h1 i{color:var(--agar)}
+p{margin:0;font-size:20px;line-height:1.5;color:var(--mute);max-width:40ch}
+.da{font-style:italic;font-size:17px}
+footer{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;width:100%;max-width:1080px;margin:32px auto 0;
+  font:400 12.5px/1.5 var(--f-mono);color:var(--mute)}
+@media (max-width:600px){footer{justify-content:center;text-align:center}}
+@media (prefers-reduced-motion:reduce){.ring1,.ring2{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="wrap">
+    <svg viewBox="0 0 400 400" role="img" aria-label="An alchemical seal: a squared circle inside rings of the seven metals">
+      <defs><path id="ringpath" d="M200 200 m-176 0 a176 176 0 1 1 352 0 a176 176 0 1 1 -352 0"/></defs>
+      <g class="ring1">
+        <circle class="strong" cx="200" cy="200" r="190"/>
+        <circle class="stroke" cx="200" cy="200" r="164"/>
+        <text class="ringtext"><textPath href="#ringpath">SOLVE · ET · COAGULA · SOLVE · ET · COAGULA · SOLVE · ET · COAGULA · SOLVE · ET · COAGULA ·</textPath></text>
+      </g>
+      <g class="ring2" id="metals">
+        <circle class="strong" cx="200" cy="200" r="132"/>
+      </g>
+      <circle class="stroke" cx="200" cy="200" r="104"/>
+      <path class="strong" d="M200 96 L290 252 L110 252Z"/>
+      <rect class="strong" x="158.2" y="168.4" width="83.6" height="83.6"/>
+      <circle class="strong" cx="200" cy="210.2" r="41.8"/>
+      <circle cx="200" cy="210.2" r="3" fill="var(--agar)"/>
+    </svg>
+    <div class="domain">alkemisten.dk</div>
+    <h1>Something is <i>brewing</i> here</h1>
+    <p>A new practice is taking shape. Its form is not yet fixed; the work has begun.</p>
+    <p class="da" lang="da">Her brygges noget. Kom tilbage snart.</p>
+  </div>
+</main>
+<footer>
+  <span>© Alkemisten · Denmark</span>
+  <span><a href="https://me.alkemisten.dk">me.alkemisten.dk</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/pietershiffler/" rel="noopener">LinkedIn</a></span>
+</footer>
+<script>
+(function(){
+  var g=document.getElementById('metals'),NS='http://www.w3.org/2000/svg';
+  ['☉','☽','☿','♀','♂','♃','♄'].forEach(function(s,i){
+    var a=-Math.PI/2+i*2*Math.PI/7,x=200+148*Math.cos(a),y=200+148*Math.sin(a);
+    var c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',13);
+    c.setAttribute('fill','var(--bg)');c.setAttribute('class','strong');g.appendChild(c);
+    var t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y+1);t.setAttribute('class','glyph');
+    t.textContent=s+'︎';g.appendChild(t);
+  });
+})();
+</script>
+</body>
+</html>
